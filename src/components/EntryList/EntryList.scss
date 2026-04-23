@@ -1,0 +1,212 @@
+@use '../../styles/variables' as *;
+
+.entry-list {
+  @include card-base;
+  padding: $spacing-lg;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all $transition-slow;
+  
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  &__title {
+    font-size: $font-lg;
+    font-weight: $font-semibold;
+    margin-bottom: $spacing-md;
+    color: $text-primary;
+  }
+  
+  &__tabs {
+    display: flex;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-lg;
+    overflow-x: auto;
+    padding-bottom: $spacing-xs;
+    
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+  }
+  
+  &__tab {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+    background: transparent;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    color: $text-secondary;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    cursor: pointer;
+    transition: all $transition-normal;
+    white-space: nowrap;
+    
+    &:hover {
+      border-color: $border-color-hover;
+      color: $text-primary;
+    }
+    
+    &--active {
+      background: rgba(99, 102, 241, 0.1);
+      border-color: $accent-primary;
+      color: $accent-primary;
+    }
+  }
+  
+  &__tab-count {
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: $radius-sm;
+    font-size: $font-xs;
+  }
+  
+  &__content {
+    min-height: 200px;
+  }
+  
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+  
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-md;
+    padding: $spacing-md;
+    background: $bg-input;
+    border-radius: $radius-md;
+    border: 1px solid transparent;
+    transition: all $transition-normal;
+    animation: slideInLeft $transition-slow forwards;
+    opacity: 0;
+    
+    &:hover {
+      border-color: $border-color-hover;
+      
+      .entry-list__item-delete {
+        opacity: 1;
+      }
+    }
+    
+    &--deleting {
+      animation: slideOutRight $transition-normal forwards;
+    }
+  }
+  
+  &__item-indicator {
+    width: 4px;
+    height: 100%;
+    min-height: 40px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    
+    &--weight {
+      background: $accent-secondary;
+    }
+  }
+  
+  &__item-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+  
+  &__item-main {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+  }
+  
+  &__item-value {
+    font-size: $font-xl;
+    font-weight: $font-bold;
+    
+    &--weight {
+      color: $accent-secondary;
+    }
+  }
+  
+  &__item-unit {
+    font-size: $font-sm;
+    font-weight: $font-normal;
+    color: $text-secondary;
+  }
+  
+  &__item-badge {
+    padding: $spacing-xs $spacing-sm;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: $radius-sm;
+    font-size: $font-xs;
+    font-weight: $font-medium;
+    color: $text-secondary;
+  }
+  
+  &__item-meta {
+    display: flex;
+    gap: $spacing-md;
+    color: $text-muted;
+    font-size: $font-sm;
+  }
+  
+  &__item-notes {
+    color: $text-secondary;
+    font-size: $font-sm;
+    font-style: italic;
+    margin-top: $spacing-xs;
+  }
+  
+  &__item-delete {
+    padding: $spacing-sm;
+    background: transparent;
+    border: none;
+    color: $text-muted;
+    cursor: pointer;
+    opacity: 0;
+    transition: all $transition-normal;
+    border-radius: $radius-sm;
+    
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+    
+    &:hover {
+      color: $status-danger;
+      background: rgba(239, 68, 68, 0.1);
+    }
+    
+    @include respond-to(md) {
+      opacity: 1;
+    }
+  }
+  
+  &__empty {
+    @include flex-center;
+    flex-direction: column;
+    gap: $spacing-md;
+    padding: $spacing-2xl;
+    color: $text-muted;
+    
+    svg {
+      width: 48px;
+      height: 48px;
+      opacity: 0.5;
+    }
+  }
+}
+
+@keyframes slideOutRight {
+  to {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}

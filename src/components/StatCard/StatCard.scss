@@ -1,0 +1,151 @@
+@use '../../styles/variables' as *;
+
+.stat-card {
+  @include card-base;
+  position: relative;
+  padding: $spacing-lg;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all $transition-slow;
+  
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-md;
+    @include flex-center;
+    
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  
+  &__title {
+    color: $text-secondary;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+  }
+  
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+  }
+  
+  &__value {
+    font-size: $font-3xl;
+    font-weight: $font-bold;
+    letter-spacing: -0.02em;
+    
+    @include respond-to(sm) {
+      font-size: $font-2xl;
+    }
+  }
+  
+  &__subtitle {
+    color: $text-muted;
+    font-size: $font-sm;
+  }
+  
+  &__trend {
+    position: absolute;
+    top: $spacing-lg;
+    right: $spacing-lg;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-sm;
+    
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+    
+    &--positive {
+      color: $status-success;
+      background: rgba(16, 185, 129, 0.1);
+    }
+    
+    &--negative {
+      color: $status-danger;
+      background: rgba(239, 68, 68, 0.1);
+    }
+  }
+  
+  &__glow {
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity $transition-slow;
+    pointer-events: none;
+  }
+  
+  &:hover &__glow {
+    opacity: 1;
+  }
+  
+  // Color variants
+  &--primary {
+    .stat-card__icon {
+      background: rgba(99, 102, 241, 0.15);
+      color: $accent-primary;
+    }
+    
+    .stat-card__glow {
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+    }
+  }
+  
+  &--success {
+    .stat-card__icon {
+      background: rgba(16, 185, 129, 0.15);
+      color: $status-success;
+    }
+    
+    .stat-card__glow {
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+    }
+  }
+  
+  &--warning {
+    .stat-card__icon {
+      background: rgba(245, 158, 11, 0.15);
+      color: $status-warning;
+    }
+    
+    .stat-card__glow {
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+    }
+  }
+  
+  &--danger {
+    .stat-card__icon {
+      background: rgba(239, 68, 68, 0.15);
+      color: $status-danger;
+    }
+    
+    .stat-card__glow {
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.15) 0%, transparent 70%);
+    }
+  }
+}

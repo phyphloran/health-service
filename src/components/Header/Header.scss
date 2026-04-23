@@ -1,0 +1,104 @@
+@use '../../styles/variables' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  @include glass-effect;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all $transition-slow;
+  
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: $spacing-md $spacing-lg;
+    @include flex-between;
+    
+    @include respond-to(sm) {
+      padding: $spacing-sm $spacing-md;
+      flex-direction: column;
+      gap: $spacing-md;
+    }
+  }
+  
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+  
+  &__logo-icon {
+    width: 36px;
+    height: 36px;
+    animation: pulse 3s ease-in-out infinite;
+    
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  
+  &__logo-text {
+    font-size: $font-xl;
+    font-weight: $font-bold;
+    background: $accent-gradient;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  &__nav {
+    display: flex;
+    gap: $spacing-lg;
+    
+    @include respond-to(sm) {
+      gap: $spacing-md;
+    }
+  }
+  
+  &__nav-item {
+    color: $text-secondary;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    cursor: pointer;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-sm;
+    transition: all $transition-normal;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: $accent-gradient;
+      border-radius: 1px;
+      transition: width $transition-normal;
+    }
+    
+    &:hover {
+      color: $text-primary;
+      
+      &::after {
+        width: 60%;
+      }
+    }
+    
+    &--active {
+      color: $text-primary;
+      
+      &::after {
+        width: 60%;
+      }
+    }
+  }
+}
