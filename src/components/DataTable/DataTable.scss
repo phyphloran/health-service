@@ -74,6 +74,12 @@
     @include input-base;
     font-size: $font-base;
 
+    &--error {
+      border-color: rgba(248, 113, 113, 0.9) !important;
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
+      background: rgba(127, 29, 29, 0.12);
+    }
+
     &[type='date'] {
       color-scheme: dark;
     }
@@ -142,6 +148,28 @@
     border-top-color: white;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+    padding: $spacing-sm $spacing-md;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: $radius-md;
+    background: linear-gradient(135deg, rgba(127, 29, 29, 0.22), rgba(239, 68, 68, 0.08));
+    color: #fca5a5;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    animation: errorFadeIn $transition-normal forwards;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #f87171;
+    }
   }
 
   &__container {
@@ -407,5 +435,17 @@
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes errorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

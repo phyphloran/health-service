@@ -87,10 +87,10 @@ export const Chart = ({ data, title, height = 360, delay = 0 }: ChartProps) => {
     requestAnimationFrame(animate);
   }, [isVisible, data.length]);
 
-  const chartWidth = isMobile ? 760 : 820;
-  const chartHeight = isMobile ? 540 : height;
+  const chartWidth = isMobile ? 520 : 820;
+  const chartHeight = isMobile ? 650 : height;
   const padding = isMobile
-    ? { top: 44, right: 64, bottom: 72, left: 64 }
+    ? { top: 34, right: 64, bottom: 60, left: 52 }
     : { top: 64, right: 72, bottom: 52, left: 72 };
 
   const innerWidth = chartWidth - padding.left - padding.right;
@@ -193,7 +193,7 @@ export const Chart = ({ data, title, height = 360, delay = 0 }: ChartProps) => {
       </div>
 
       <div className="chart__wrapper">
-        <svg className="chart__svg" viewBox={`0 0 ${chartWidth} ${chartHeight}`} preserveAspectRatio="none">
+        <svg className="chart__svg" viewBox={`0 0 ${chartWidth} ${chartHeight}`} preserveAspectRatio="xMidYMid meet">
           <defs>
             <linearGradient id="chart-surface" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#121426" />
@@ -267,7 +267,7 @@ export const Chart = ({ data, title, height = 360, delay = 0 }: ChartProps) => {
           {rightScale.map((tick, index) => (
             <text
               key={`right-scale-${index}`}
-              x={padding.left + innerWidth + 18}
+              x={padding.left + innerWidth + 12}
               y={tick.y + 5}
               className="chart__axis-value chart__axis-value--right"
             >

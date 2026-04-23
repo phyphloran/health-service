@@ -111,6 +111,7 @@
   }
 
   &__svg {
+    display: block;
     width: 100%;
     height: 100%;
   }
@@ -263,6 +264,7 @@
     }
 
     &__wrapper {
+      height: 440px;
       min-height: 440px;
       aspect-ratio: auto;
     }
@@ -274,12 +276,12 @@
 
     &__axis-value {
       fill: rgba(237, 242, 255, 0.9);
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
     }
 
     &__x-label {
-      font-size: 12px;
+      font-size: 16px;
       fill: rgba(225, 233, 255, 0.72);
       font-weight: 700;
     }

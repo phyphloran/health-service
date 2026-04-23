@@ -4,6 +4,11 @@ import { useAnimateOnMount } from '../../hooks';
 import { formatDateRu, getTodayDate } from '../../utils';
 import './DataTable.scss';
 
+const GLUCOSE_MIN = 2;
+const GLUCOSE_MAX = 12;
+const WEIGHT_MIN = 90;
+const WEIGHT_MAX = 115;
+
 interface DataTableProps {
   glucoseEntries: GlucoseEntry[];
   weightEntries: WeightEntry[];
@@ -36,6 +41,8 @@ export const DataTable = ({
   const [newGlucose, setNewGlucose] = useState('');
   const [newWeight, setNewWeight] = useState('');
   const [isAdding, setIsAdding] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [invalidField, setInvalidField] = useState<'glucose' | 'weight' | null>(null);
 
   const combinedData: CombinedEntry[] = (() => {
     const dateMap = new Map<string, CombinedEntry>();
@@ -63,21 +70,39 @@ export const DataTable = ({
     e.preventDefault();
     if (!newDate || (!newGlucose && !newWeight)) return;
 
+    const glucoseValue = newGlucose ? parseFloat(newGlucose) : undefined;
+    const weightValue = newWeight ? parseFloat(newWeight) : undefined;
+
+    if (glucoseValue !== undefined && (Number.isNaN(glucoseValue) || glucoseValue < GLUCOSE_MIN || glucoseValue > GLUCOSE_MAX)) {
+      setInvalidField('glucose');
+      setErrorMessage(`Глюкоза должна быть в диапазоне ${GLUCOSE_MIN}-${GLUCOSE_MAX} ммоль/л.`);
+      return;
+    }
+
+    if (weightValue !== undefined && (Number.isNaN(weightValue) || weightValue < WEIGHT_MIN || weightValue > WEIGHT_MAX)) {
+      setInvalidField('weight');
+      setErrorMessage(`Вес должен быть в диапазоне ${WEIGHT_MIN}-${WEIGHT_MAX} кг.`);
+      return;
+    }
+
+    setErrorMessage('');
+    setInvalidField(null);
+
     setIsAdding(true);
 
     setTimeout(() => {
-      if (newGlucose) {
+      if (glucoseValue !== undefined) {
         onAddGlucose({
-          value: parseFloat(newGlucose),
+          value: glucoseValue,
           date: newDate,
           time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
           mealType: 'fasting',
         });
       }
 
-      if (newWeight) {
+      if (weightValue !== undefined) {
         onAddWeight({
-          value: parseFloat(newWeight),
+          value: weightValue,
           date: newDate,
         });
       }
@@ -118,11 +143,17 @@ export const DataTable = ({
             <input
               type="number"
               step="0.1"
-              min="0"
-              max="30"
+              min={GLUCOSE_MIN}
+              max={GLUCOSE_MAX}
               value={newGlucose}
-              onChange={e => setNewGlucose(e.target.value)}
-              className="data-table__input data-table__input--glucose"
+              onChange={e => {
+                setNewGlucose(e.target.value);
+                if (invalidField === 'glucose') {
+                  setInvalidField(null);
+                  setErrorMessage('');
+                }
+              }}
+              className={`data-table__input data-table__input--glucose ${invalidField === 'glucose' ? 'data-table__input--error' : ''}`}
               placeholder="5.5"
             />
           </div>
@@ -132,12 +163,18 @@ export const DataTable = ({
             <input
               type="number"
               step="0.1"
-              min="0"
-              max="500"
+              min={WEIGHT_MIN}
+              max={WEIGHT_MAX}
               value={newWeight}
-              onChange={e => setNewWeight(e.target.value)}
-              className="data-table__input data-table__input--weight"
-              placeholder="70.0"
+              onChange={e => {
+                setNewWeight(e.target.value);
+                if (invalidField === 'weight') {
+                  setInvalidField(null);
+                  setErrorMessage('');
+                }
+              }}
+              className={`data-table__input data-table__input--weight ${invalidField === 'weight' ? 'data-table__input--error' : ''}`}
+              placeholder="90.0"
             />
           </div>
 
@@ -156,6 +193,15 @@ export const DataTable = ({
             )}
           </button>
         </div>
+
+        {errorMessage && (
+          <div className="data-table__error" role="alert" aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 8V12M12 16H12.01M10.29 3.86L1.82 18A2 2 0 003.53 21H20.47A2 2 0 0022.18 18L13.71 3.86A2 2 0 0010.29 3.86Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>{errorMessage}</span>
+          </div>
+        )}
       </form>
 
       <div className="data-table__container">
