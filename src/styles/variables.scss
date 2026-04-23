@@ -5,6 +5,10 @@ $bg-card: #1a1a25;
 $bg-card-hover: #222230;
 $bg-input: #15151f;
 
+// Aliases for compatibility
+$card-bg: $bg-card;
+$surface-dark: $bg-secondary;
+
 $accent-primary: #6366f1;
 $accent-primary-hover: #818cf8;
 $accent-secondary: #22d3ee;
@@ -17,6 +21,11 @@ $text-muted: #64748b;
 $status-success: #10b981;
 $status-warning: #f59e0b;
 $status-danger: #ef4444;
+
+// Color aliases
+$success-color: $status-success;
+$warning-color: $status-warning;
+$danger-color: $status-danger;
 
 $border-color: rgba(255, 255, 255, 0.08);
 $border-color-hover: rgba(255, 255, 255, 0.15);

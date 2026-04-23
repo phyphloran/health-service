@@ -4,6 +4,7 @@ import { GLUCOSE_NORMAL_RANGE } from '../../constants';
 import { StatCard } from '../StatCard';
 import { Chart } from '../Chart';
 import { DataTable } from '../DataTable';
+import { GlycemicTable } from '../GlycemicTable';
 import './Dashboard.scss';
 
 export const Dashboard = () => {
@@ -126,6 +127,10 @@ export const Dashboard = () => {
             onDeleteWeight={deleteWeight}
             delay={600}
           />
+        </section>
+
+        <section className="dashboard__glycemic">
+          <GlycemicTable />
         </section>
       </div>
     </main>
