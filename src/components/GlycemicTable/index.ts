@@ -1,0 +1,1 @@
+export { GlycemicTable } from './GlycemicTable';

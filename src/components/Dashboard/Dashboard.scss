@@ -1,0 +1,83 @@
+@use '../../styles/variables' as *;
+
+.dashboard {
+  flex: 1;
+  padding: $spacing-lg;
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+  }
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &__hero {
+    text-align: center;
+    padding: $spacing-2xl 0;
+    animation: fadeIn $transition-slow forwards;
+
+    @include respond-to(sm) {
+      padding: $spacing-lg 0;
+    }
+  }
+
+  &__title {
+    font-size: $font-4xl;
+    font-weight: $font-bold;
+    margin-bottom: $spacing-md;
+    background: $accent-gradient;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    @include respond-to(md) {
+      font-size: $font-3xl;
+    }
+
+    @include respond-to(sm) {
+      font-size: $font-2xl;
+    }
+  }
+
+  &__subtitle {
+    font-size: $font-lg;
+    color: $text-secondary;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+
+    @include respond-to(sm) {
+      font-size: $font-base;
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+
+    @include respond-to(lg) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to(sm) {
+      grid-template-columns: 1fr;
+      gap: $spacing-md;
+    }
+  }
+
+  &__chart {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__table {
+    margin-bottom: $spacing-xl;
+  }
+
+  &__glycemic {
+    margin-bottom: $spacing-xl;
+  }
+}

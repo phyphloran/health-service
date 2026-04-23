@@ -1,0 +1,213 @@
+@use '../../styles/variables' as *;
+
+.data-form {
+  @include card-base;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all $transition-slow;
+  position: relative;
+  
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  &__tabs {
+    display: flex;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  &__tab {
+    flex: 1;
+    padding: $spacing-md $spacing-lg;
+    background: transparent;
+    border: none;
+    color: $text-secondary;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    cursor: pointer;
+    transition: all $transition-normal;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: $accent-gradient;
+      transform: scaleX(0);
+      transition: transform $transition-normal;
+    }
+    
+    &:hover {
+      color: $text-primary;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    
+    &--active {
+      color: $text-primary;
+      
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+  
+  &__content {
+    padding: $spacing-lg;
+    transition: opacity $transition-normal;
+    
+    &--submitting {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+  }
+  
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    animation: fadeIn $transition-slow forwards;
+  }
+  
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md;
+    
+    @include respond-to(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+  
+  &__label {
+    color: $text-secondary;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+  }
+  
+  &__input {
+    @include input-base;
+    
+    &[type="date"],
+    &[type="time"] {
+      color-scheme: dark;
+    }
+  }
+  
+  &__select-wrapper {
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      right: $spacing-md;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 5px solid $text-secondary;
+      pointer-events: none;
+    }
+  }
+  
+  &__select {
+    @include input-base;
+    appearance: none;
+    cursor: pointer;
+    padding-right: $spacing-xl;
+    
+    option {
+      background: $bg-card;
+      color: $text-primary;
+    }
+  }
+  
+  &__textarea {
+    @include input-base;
+    resize: vertical;
+    min-height: 60px;
+  }
+  
+  &__submit {
+    @include button-base;
+    background: $accent-gradient;
+    color: white;
+    margin-top: $spacing-sm;
+    
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: $shadow-glow;
+    }
+    
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+  }
+  
+  &__spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  &__success {
+    position: absolute;
+    bottom: $spacing-lg;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-lg;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: $radius-md;
+    color: $status-success;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    animation: successSlideUp $transition-normal forwards;
+    
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes successSlideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
