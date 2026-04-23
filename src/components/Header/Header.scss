@@ -55,10 +55,11 @@
   
   &__nav {
     display: flex;
-    gap: $spacing-lg;
+    gap: $spacing-sm;
     
     @include respond-to(sm) {
-      gap: $spacing-md;
+      width: 100%;
+      justify-content: center;
     }
   }
   
@@ -71,6 +72,8 @@
     border-radius: $radius-sm;
     transition: all $transition-normal;
     position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
     
     &::after {
       content: '';
@@ -87,6 +90,7 @@
     
     &:hover {
       color: $text-primary;
+      border-color: rgba(255, 255, 255, 0.08);
       
       &::after {
         width: 60%;
@@ -95,6 +99,8 @@
     
     &--active {
       color: $text-primary;
+      background: rgba(99, 102, 241, 0.1);
+      border-color: rgba(99, 102, 241, 0.25);
       
       &::after {
         width: 60%;

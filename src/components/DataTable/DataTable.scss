@@ -19,16 +19,16 @@
   }
 
   &__title {
+    margin: 0 0 $spacing-xs;
     font-size: $font-xl;
     font-weight: $font-bold;
     color: $text-primary;
-    margin: 0 0 $spacing-xs;
   }
 
   &__subtitle {
+    margin: 0;
     font-size: $font-sm;
     color: $text-secondary;
-    margin: 0;
   }
 
   &__form {
@@ -145,9 +145,12 @@
   }
 
   &__container {
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
     max-height: 400px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 
     &::-webkit-scrollbar {
       width: 8px;
@@ -161,10 +164,6 @@
     &::-webkit-scrollbar-thumb {
       background: $border-color;
       border-radius: 4px;
-
-      &:hover {
-        background: rgba(255, 255, 255, 0.15);
-      }
     }
   }
 
@@ -181,15 +180,16 @@
     }
 
     th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
       background: rgba(255, 255, 255, 0.02);
       color: $text-secondary;
       font-weight: $font-semibold;
       font-size: $font-xs;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      position: sticky;
-      top: 0;
-      z-index: 1;
+      white-space: nowrap;
     }
   }
 
@@ -221,15 +221,19 @@
     text-align: center;
   }
 
+  &__actions {
+    text-align: right;
+  }
+
   &__badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: 60px;
     padding: $spacing-xs $spacing-md;
     border-radius: $radius-full;
     font-weight: $font-semibold;
     font-size: $font-sm;
-    min-width: 60px;
 
     &--glucose {
       background: rgba(239, 68, 68, 0.15);
@@ -254,6 +258,7 @@
     justify-content: center;
     width: 32px;
     height: 32px;
+    margin-left: auto;
     background: transparent;
     border: 1px solid transparent;
     border-radius: $radius-md;
@@ -295,6 +300,96 @@
       font-size: $font-sm;
     }
   }
+
+  @include respond-to(sm) {
+    &__header,
+    &__form {
+      padding: $spacing-md;
+    }
+
+    &__container {
+      overflow-x: hidden;
+    }
+
+    &__table,
+    &__table tbody,
+    &__table tr,
+    &__table td {
+      display: block;
+      width: 100%;
+    }
+
+    &__table thead {
+      display: none;
+    }
+
+    &__table tbody {
+      padding: $spacing-sm;
+    }
+
+    &__row {
+      display: grid !important;
+      grid-template-columns: 1fr;
+      gap: $spacing-sm;
+      padding: $spacing-md;
+      margin-bottom: $spacing-sm;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: $radius-md;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    &__row td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacing-md;
+      min-width: 0;
+      padding: 0;
+      border-bottom: none;
+
+      &::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        color: $text-secondary;
+        font-size: $font-xs;
+        font-weight: $font-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+    }
+
+    &__date {
+      font-size: $font-base;
+      white-space: normal;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &__badge {
+      min-width: 52px;
+      padding: $spacing-xs $spacing-sm;
+    }
+
+    &__actions {
+      justify-content: flex-end !important;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &__delete {
+      width: 28px;
+      height: 28px;
+    }
+
+    &__empty-row,
+    &__empty-row td {
+      display: block;
+    }
+  }
 }
 
 @keyframes spin {
@@ -308,6 +403,7 @@
     opacity: 0;
     transform: translateX(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);

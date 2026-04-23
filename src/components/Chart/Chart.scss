@@ -2,81 +2,112 @@
 
 .chart {
   @include card-base;
+  position: relative;
+  overflow: hidden;
   padding: $spacing-lg;
+  background:
+    radial-gradient(circle at top left, rgba(23, 132, 255, 0.15), transparent 28%),
+    radial-gradient(circle at top right, rgba(21, 224, 118, 0.12), transparent 24%),
+    linear-gradient(135deg, #070914 0%, #0a0d1d 48%, #09061a 100%);
   opacity: 0;
   transform: translateY(20px);
   transition: all $transition-slow;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 20%);
+    pointer-events: none;
+  }
 
   &--visible {
     opacity: 1;
     transform: translateY(0);
   }
 
+  &__header,
+  &__wrapper,
+  &__empty {
+    position: relative;
+    z-index: 1;
+  }
+
   &__header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: $spacing-md;
     margin-bottom: $spacing-lg;
     flex-wrap: wrap;
-    gap: $spacing-md;
+  }
 
-    @include respond-to(sm) {
-      flex-direction: column;
-      align-items: flex-start;
-    }
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
   }
 
   &__title {
-    font-size: $font-xl;
-    font-weight: $font-bold;
-    color: $text-primary;
     margin: 0;
+    color: #f8fbff;
+    font-size: clamp(1.3rem, 2vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: rgba(212, 220, 255, 0.62);
+    font-size: $font-sm;
   }
 
   &__legend {
     display: flex;
+    align-items: center;
     gap: $spacing-lg;
-
-    @include respond-to(sm) {
-      gap: $spacing-md;
-    }
+    flex-wrap: wrap;
   }
 
   &__legend-item {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: $spacing-sm;
+    color: rgba(234, 241, 255, 0.88);
     font-size: $font-sm;
-    color: $text-secondary;
-    font-weight: $font-medium;
+    font-weight: 600;
+    text-transform: lowercase;
 
-    &--glucose .chart__legend-dot {
-      background: #ef4444;
-      box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+    &--glucose {
+      color: #2eb0ff;
     }
 
-    &--weight .chart__legend-dot {
-      background: #3b82f6;
-      box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+    &--weight {
+      color: #2ce07f;
     }
   }
 
   &__legend-dot {
-    width: 12px;
-    height: 12px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  &__legend-item--glucose &__legend-dot {
+    background: #1ea7ff;
+    box-shadow: 0 0 14px rgba(30, 167, 255, 0.8);
+  }
+
+  &__legend-item--weight &__legend-dot {
+    background: #18dc75;
+    box-shadow: 0 0 14px rgba(24, 220, 117, 0.8);
   }
 
   &__wrapper {
-    position: relative;
     width: 100%;
+    min-height: 310px;
     aspect-ratio: 16 / 9;
-    min-height: 280px;
-
-    @include respond-to(sm) {
-      aspect-ratio: 4 / 3;
-      min-height: 300px;
-    }
   }
 
   &__svg {
@@ -84,49 +115,195 @@
     height: 100%;
   }
 
+  &__panel {
+    fill: rgba(16, 12, 35, 0.76);
+    stroke: rgba(101, 132, 255, 0.12);
+    stroke-width: 1.2;
+  }
+
+  &__section-label {
+    fill: rgba(208, 218, 255, 0.38);
+    font-size: 13px;
+    font-weight: 700;
+
+    &--right {
+      text-anchor: end;
+    }
+  }
+
+  &__grid-line {
+    stroke: rgba(194, 203, 255, 0.16);
+    stroke-width: 1;
+    stroke-dasharray: 4 7;
+
+    &--vertical {
+      stroke: rgba(194, 203, 255, 0.08);
+      stroke-dasharray: none;
+    }
+  }
+
+  &__axis-value {
+    fill: rgba(225, 233, 255, 0.78);
+    font-size: 12px;
+    font-weight: 700;
+
+    &--left {
+      text-anchor: end;
+    }
+
+    &--right {
+      text-anchor: start;
+    }
+  }
+
+  &__x-label {
+    fill: rgba(201, 211, 247, 0.56);
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
+  &__area {
+    mix-blend-mode: screen;
+
+    &--glucose {
+      opacity: 0.96;
+    }
+
+    &--weight {
+      opacity: 0.88;
+    }
+  }
+
   &__line {
-    filter: drop-shadow(0 0 4px currentColor);
+    fill: none;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   &__point {
     cursor: pointer;
+    stroke-width: 2.2;
     transition: r 0.2s ease, filter 0.2s ease;
 
     &:hover {
-      filter: drop-shadow(0 0 10px currentColor);
+      filter: brightness(1.15);
+    }
+
+    &--glucose {
+      fill: #1ea7ff;
+      stroke: #bfe7ff;
+    }
+
+    &--weight {
+      fill: #1cdb77;
+      stroke: #c8ffe1;
     }
   }
 
   &__tooltip {
     pointer-events: none;
-    animation: tooltipFadeIn 0.2s ease forwards;
+    animation: chartTooltipFadeIn 0.2s ease forwards;
+  }
+
+  &__tooltip-box {
+    fill: rgba(10, 12, 26, 0.96);
+    stroke-width: 1.2;
+
+    &--glucose {
+      stroke: rgba(30, 167, 255, 0.9);
+    }
+
+    &--weight {
+      stroke: rgba(28, 219, 119, 0.9);
+    }
+  }
+
+  &__tooltip-text {
+    fill: #f8fbff;
+    font-size: 12px;
+    font-weight: 600;
+    text-anchor: middle;
   }
 
   &__empty {
     @include flex-center;
     flex-direction: column;
     gap: $spacing-lg;
-    padding: $spacing-3xl;
-    color: $text-muted;
     min-height: 280px;
+    color: $text-muted;
 
     svg {
       width: 64px;
       height: 64px;
-      opacity: 0.4;
+      opacity: 0.42;
     }
 
     span {
       font-size: $font-base;
     }
   }
+
+  @include respond-to(sm) {
+    padding: $spacing-md;
+
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: $spacing-md;
+    }
+
+    &__legend {
+      gap: $spacing-md;
+    }
+
+    &__legend-item {
+      font-size: $font-base;
+    }
+
+    &__wrapper {
+      min-height: 440px;
+      aspect-ratio: auto;
+    }
+
+    &__section-label {
+      fill: rgba(225, 233, 255, 0.52);
+      font-size: 13px;
+    }
+
+    &__axis-value {
+      fill: rgba(237, 242, 255, 0.9);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    &__x-label {
+      font-size: 12px;
+      fill: rgba(225, 233, 255, 0.72);
+      font-weight: 700;
+    }
+
+    &__line {
+      stroke-width: 4.2;
+    }
+
+    &__point {
+      stroke-width: 2.6;
+    }
+
+    &__subtitle {
+      font-size: $font-base;
+    }
+  }
 }
 
-@keyframes tooltipFadeIn {
+@keyframes chartTooltipFadeIn {
   from {
     opacity: 0;
-    transform: translateY(5px);
+    transform: translateY(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

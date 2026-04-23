@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { GlucoseEntry, WeightEntry } from '../../types';
 import { useAnimateOnMount } from '../../hooks';
-import { getTodayDate, formatDateRu } from '../../utils';
+import { formatDateRu, getTodayDate } from '../../utils';
 import './DataTable.scss';
 
 interface DataTableProps {
@@ -37,7 +37,6 @@ export const DataTable = ({
   const [newWeight, setNewWeight] = useState('');
   const [isAdding, setIsAdding] = useState(false);
 
-  // Combine glucose and weight entries by date
   const combinedData: CombinedEntry[] = (() => {
     const dateMap = new Map<string, CombinedEntry>();
 
@@ -113,6 +112,7 @@ export const DataTable = ({
               required
             />
           </div>
+
           <div className="data-table__input-group">
             <label className="data-table__label">Глюкоза (ммоль/л)</label>
             <input
@@ -126,6 +126,7 @@ export const DataTable = ({
               placeholder="5.5"
             />
           </div>
+
           <div className="data-table__input-group">
             <label className="data-table__label">Вес (кг)</label>
             <input
@@ -139,10 +140,12 @@ export const DataTable = ({
               placeholder="70.0"
             />
           </div>
+
           <button
             type="submit"
             className="data-table__btn"
             disabled={isAdding || (!newGlucose && !newWeight)}
+            aria-label="Добавить запись"
           >
             {isAdding ? (
               <span className="data-table__spinner"></span>
@@ -181,30 +184,30 @@ export const DataTable = ({
             ) : (
               combinedData.map((entry, index) => (
                 <tr key={entry.date} className="data-table__row" style={{ animationDelay: `${index * 50}ms` }}>
-                  <td className="data-table__date">{formatDateRu(entry.date)}</td>
-                  <td className="data-table__value data-table__value--glucose">
+                  <td className="data-table__date" data-label="Дата">
+                    {formatDateRu(entry.date)}
+                  </td>
+                  <td className="data-table__value data-table__value--glucose" data-label="Глюкоза">
                     {entry.glucose !== undefined ? (
-                      <span className="data-table__badge data-table__badge--glucose">
-                        {entry.glucose}
-                      </span>
+                      <span className="data-table__badge data-table__badge--glucose">{entry.glucose}</span>
                     ) : (
                       <span className="data-table__empty-value">—</span>
                     )}
                   </td>
-                  <td className="data-table__value data-table__value--weight">
+                  <td className="data-table__value data-table__value--weight" data-label="Вес">
                     {entry.weight !== undefined ? (
-                      <span className="data-table__badge data-table__badge--weight">
-                        {entry.weight}
-                      </span>
+                      <span className="data-table__badge data-table__badge--weight">{entry.weight}</span>
                     ) : (
                       <span className="data-table__empty-value">—</span>
                     )}
                   </td>
-                  <td>
+                  <td className="data-table__actions" data-label="Действие">
                     <button
+                      type="button"
                       className="data-table__delete"
                       onClick={() => handleDelete(entry)}
                       title="Удалить запись"
+                      aria-label={`Удалить запись за ${formatDateRu(entry.date)}`}
                     >
                       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

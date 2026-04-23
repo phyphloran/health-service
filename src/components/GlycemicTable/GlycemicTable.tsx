@@ -1,5 +1,5 @@
-import { useState, useMemo } from 'react';
-import { GLYCEMIC_INDEX_DATA, GI_CATEGORIES, getGILevel } from '../../data/glycemicIndex';
+import { useMemo, useState } from 'react';
+import { GI_CATEGORIES, GLYCEMIC_INDEX_DATA, getGILevel } from '../../data/glycemicIndex';
 import type { GILevel } from '../../data/glycemicIndex';
 import { useAnimateOnMount } from '../../hooks';
 import './GlycemicTable.scss';
@@ -19,31 +19,27 @@ export const GlycemicTable = ({ className = '' }: GlycemicTableProps) => {
   const filteredData = useMemo(() => {
     let data = [...GLYCEMIC_INDEX_DATA];
 
-    // Filter by search query
     if (searchQuery) {
       const query = searchQuery.toLowerCase();
       data = data.filter(item => item.name.toLowerCase().includes(query));
     }
 
-    // Filter by category
     if (selectedCategory !== 'Все') {
       data = data.filter(item => item.category === selectedCategory);
     }
 
-    // Filter by GI level
     if (selectedLevel !== 'all') {
       data = data.filter(item => getGILevel(item.gi) === selectedLevel);
     }
 
-    // Sort
     data.sort((a, b) => {
       if (sortBy === 'name') {
-        return sortOrder === 'asc' 
+        return sortOrder === 'asc'
           ? a.name.localeCompare(b.name, 'ru')
           : b.name.localeCompare(a.name, 'ru');
-      } else {
-        return sortOrder === 'asc' ? a.gi - b.gi : b.gi - a.gi;
       }
+
+      return sortOrder === 'asc' ? a.gi - b.gi : b.gi - a.gi;
     });
 
     return data;
@@ -51,27 +47,26 @@ export const GlycemicTable = ({ className = '' }: GlycemicTableProps) => {
 
   const handleSort = (field: 'name' | 'gi') => {
     if (sortBy === field) {
-      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-    } else {
-      setSortBy(field);
-      setSortOrder('asc');
+      setSortOrder(current => (current === 'asc' ? 'desc' : 'asc'));
+      return;
     }
+
+    setSortBy(field);
+    setSortOrder('asc');
   };
 
-  const getLevelLabel = (level: GILevel): string => {
+  const getLevelLabel = (level: GILevel) => {
     switch (level) {
-      case 'low': return 'Низкий';
-      case 'medium': return 'Средний';
-      case 'high': return 'Высокий';
+      case 'low':
+        return 'Низкий';
+      case 'medium':
+        return 'Средний';
+      case 'high':
+        return 'Высокий';
+      default:
+        return '';
     }
   };
-
-  const stats = useMemo(() => {
-    const low = filteredData.filter(item => getGILevel(item.gi) === 'low').length;
-    const medium = filteredData.filter(item => getGILevel(item.gi) === 'medium').length;
-    const high = filteredData.filter(item => getGILevel(item.gi) === 'high').length;
-    return { low, medium, high, total: filteredData.length };
-  }, [filteredData]);
 
   return (
     <div className={`glycemic-table ${className} ${isVisible ? 'visible' : ''}`}>
@@ -84,7 +79,7 @@ export const GlycemicTable = ({ className = '' }: GlycemicTableProps) => {
           Таблица гликемических индексов
         </h2>
         <p className="glycemic-table__subtitle">
-          Справочник ГИ продуктов для контроля уровня сахара в крови
+          Быстрый справочник ГИ продуктов для контроля уровня сахара.
         </p>
       </div>
 
@@ -98,13 +93,15 @@ export const GlycemicTable = ({ className = '' }: GlycemicTableProps) => {
             type="text"
             placeholder="Поиск продукта..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={e => setSearchQuery(e.target.value)}
             className="glycemic-table__search-input"
           />
           {searchQuery && (
-            <button 
+            <button
+              type="button"
               className="glycemic-table__search-clear"
               onClick={() => setSearchQuery('')}
+              aria-label="Очистить поиск"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M18 6L6 18M6 6l12 12" />
@@ -115,40 +112,46 @@ export const GlycemicTable = ({ className = '' }: GlycemicTableProps) => {
 
         <div className="glycemic-table__filter-row">
           <div className="glycemic-table__filter-group">
-            <label className="glycemic-table__filter-label">Категория:</label>
+            <label className="glycemic-table__filter-label">Категория</label>
             <select
               value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
+              onChange={e => setSelectedCategory(e.target.value)}
               className="glycemic-table__select"
             >
-              {GI_CATEGORIES.map(cat => (
-                <option key={cat} value={cat}>{cat}</option>
+              {GI_CATEGORIES.map(category => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
               ))}
             </select>
           </div>
 
-          <div className="glycemic-table__filter-group">
-            <label className="glycemic-table__filter-label">Уровень ГИ:</label>
+          <div className="glycemic-table__filter-group glycemic-table__filter-group--levels">
+            <label className="glycemic-table__filter-label">Уровень ГИ</label>
             <div className="glycemic-table__level-buttons">
               <button
+                type="button"
                 className={`glycemic-table__level-btn ${selectedLevel === 'all' ? 'active' : ''}`}
                 onClick={() => setSelectedLevel('all')}
               >
                 Все
               </button>
               <button
+                type="button"
                 className={`glycemic-table__level-btn glycemic-table__level-btn--low ${selectedLevel === 'low' ? 'active' : ''}`}
                 onClick={() => setSelectedLevel('low')}
               >
                 Низкий
               </button>
               <button
+                type="button"
                 className={`glycemic-table__level-btn glycemic-table__level-btn--medium ${selectedLevel === 'medium' ? 'active' : ''}`}
                 onClick={() => setSelectedLevel('medium')}
               >
                 Средний
               </button>
               <button
+                type="button"
                 className={`glycemic-table__level-btn glycemic-table__level-btn--high ${selectedLevel === 'high' ? 'active' : ''}`}
                 onClick={() => setSelectedLevel('high')}
               >
@@ -159,47 +162,48 @@ export const GlycemicTable = ({ className = '' }: GlycemicTableProps) => {
         </div>
       </div>
 
-      <div className="glycemic-table__stats">
-        <div className="glycemic-table__stat glycemic-table__stat--total">
-          <span className="glycemic-table__stat-value">{stats.total}</span>
-          <span className="glycemic-table__stat-label">Найдено</span>
-        </div>
-        <div className="glycemic-table__stat glycemic-table__stat--low">
-          <span className="glycemic-table__stat-value">{stats.low}</span>
-          <span className="glycemic-table__stat-label">Низкий ГИ</span>
-        </div>
-        <div className="glycemic-table__stat glycemic-table__stat--medium">
-          <span className="glycemic-table__stat-value">{stats.medium}</span>
-          <span className="glycemic-table__stat-label">Средний ГИ</span>
-        </div>
-        <div className="glycemic-table__stat glycemic-table__stat--high">
-          <span className="glycemic-table__stat-value">{stats.high}</span>
-          <span className="glycemic-table__stat-label">Высокий ГИ</span>
-        </div>
-      </div>
-
       <div className="glycemic-table__container">
         <table className="glycemic-table__table">
           <thead>
             <tr>
-              <th 
+              <th
                 className={`glycemic-table__th glycemic-table__th--sortable ${sortBy === 'name' ? 'active' : ''}`}
                 onClick={() => handleSort('name')}
               >
-                <span>Продукт</span>
-                <svg className={`glycemic-table__sort-icon ${sortBy === 'name' ? (sortOrder === 'asc' ? 'asc' : 'desc') : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M7 15l5 5 5-5M7 9l5-5 5 5" />
-                </svg>
+                <span className="glycemic-table__sort-trigger">
+                  <span>Продукт</span>
+                  <span className="glycemic-table__sort-icon-wrap">
+                    <svg
+                      className={`glycemic-table__sort-icon ${sortBy === 'name' ? (sortOrder === 'asc' ? 'asc' : 'desc') : ''}`}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M7 15l5 5 5-5M7 9l5-5 5 5" />
+                    </svg>
+                  </span>
+                </span>
               </th>
-              <th className="glycemic-table__th">Категория</th>
-              <th 
+              <th className="glycemic-table__th glycemic-table__th--category">Категория</th>
+              <th
                 className={`glycemic-table__th glycemic-table__th--sortable ${sortBy === 'gi' ? 'active' : ''}`}
                 onClick={() => handleSort('gi')}
               >
-                <span>ГИ</span>
-                <svg className={`glycemic-table__sort-icon ${sortBy === 'gi' ? (sortOrder === 'asc' ? 'asc' : 'desc') : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M7 15l5 5 5-5M7 9l5-5 5 5" />
-                </svg>
+                <span className="glycemic-table__sort-trigger">
+                  <span>ГИ</span>
+                  <span className="glycemic-table__sort-icon-wrap">
+                    <svg
+                      className={`glycemic-table__sort-icon ${sortBy === 'gi' ? (sortOrder === 'asc' ? 'asc' : 'desc') : ''}`}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
+                      <path d="M7 15l5 5 5-5M7 9l5-5 5 5" />
+                    </svg>
+                  </span>
+                </span>
               </th>
               <th className="glycemic-table__th">Уровень</th>
             </tr>
@@ -218,24 +222,19 @@ export const GlycemicTable = ({ className = '' }: GlycemicTableProps) => {
             ) : (
               filteredData.map((item, index) => {
                 const level = getGILevel(item.gi);
+
                 return (
-                  <tr 
-                    key={`${item.name}-${index}`} 
+                  <tr
+                    key={`${item.name}-${index}`}
                     className="glycemic-table__row"
                     style={{ animationDelay: `${Math.min(index * 20, 500)}ms` }}
                   >
-                    <td className="glycemic-table__td glycemic-table__td--name">
-                      {item.name}
-                    </td>
+                    <td className="glycemic-table__td glycemic-table__td--name">{item.name}</td>
                     <td className="glycemic-table__td glycemic-table__td--category">
-                      <span className="glycemic-table__category-badge">
-                        {item.category}
-                      </span>
+                      <span className="glycemic-table__category-badge">{item.category}</span>
                     </td>
                     <td className="glycemic-table__td glycemic-table__td--gi">
-                      <span className={`glycemic-table__gi-value glycemic-table__gi-value--${level}`}>
-                        {item.gi}
-                      </span>
+                      <span className={`glycemic-table__gi-value glycemic-table__gi-value--${level}`}>{item.gi}</span>
                     </td>
                     <td className="glycemic-table__td glycemic-table__td--level">
                       <span className={`glycemic-table__level-badge glycemic-table__level-badge--${level}`}>
@@ -253,15 +252,15 @@ export const GlycemicTable = ({ className = '' }: GlycemicTableProps) => {
       <div className="glycemic-table__legend">
         <div className="glycemic-table__legend-item">
           <span className="glycemic-table__legend-dot glycemic-table__legend-dot--low"></span>
-          <span>Низкий ГИ (0-55) - рекомендуется</span>
+          <span>Низкий ГИ: 0-55</span>
         </div>
         <div className="glycemic-table__legend-item">
           <span className="glycemic-table__legend-dot glycemic-table__legend-dot--medium"></span>
-          <span>Средний ГИ (56-69) - умеренно</span>
+          <span>Средний ГИ: 56-69</span>
         </div>
         <div className="glycemic-table__legend-item">
           <span className="glycemic-table__legend-dot glycemic-table__legend-dot--high"></span>
-          <span>Высокий ГИ (70+) - ограничить</span>
+          <span>Высокий ГИ: 70+</span>
         </div>
       </div>
     </div>
