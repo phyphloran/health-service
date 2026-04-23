@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { GlucoseEntry, WeightEntry, GlycemicEntry } from '../../types';
+import type { GlucoseEntry, WeightEntry, GlycemicEntry } from '../../types';
 import { MEAL_TYPE_LABELS } from '../../constants';
 import { formatFullDate, getGlucoseStatus, getGlucoseStatusColor, getGlycemicLevel } from '../../utils';
 import { useAnimateOnMount } from '../../hooks';

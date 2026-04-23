@@ -1,4 +1,4 @@
-import { MealTypeLabels } from '../types';
+import type { MealTypeLabels } from '../types';
 
 export const MEAL_TYPE_LABELS: MealTypeLabels = {
   fasting: 'Натощак',

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { HealthData, GlucoseEntry, WeightEntry, GlycemicEntry } from '../types';
+import type { HealthData, GlucoseEntry, WeightEntry, GlycemicEntry } from '../types';
 import { STORAGE_KEY } from '../constants';
 
 const generateId = (): string => {

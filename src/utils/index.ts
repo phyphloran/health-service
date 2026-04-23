@@ -1,4 +1,4 @@
-import { GlucoseEntry, WeightEntry, ChartDataPoint } from '../types';
+import type { GlucoseEntry, WeightEntry, ChartDataPoint } from '../types';
 import { GLUCOSE_NORMAL_RANGE, GLYCEMIC_INDEX_LEVELS } from '../constants';
 
 export const formatDate = (dateString: string): string => {
@@ -87,4 +87,42 @@ export const getTodayDate = (): string => {
 
 export const getCurrentTime = (): string => {
   return new Date().toTimeString().slice(0, 5);
+};
+
+export const formatDateRu = (dateString: string): string => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('ru-RU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+};
+
+export interface CombinedChartPoint {
+  date: string;
+  glucose?: number;
+  weight?: number;
+}
+
+export const prepareCombinedChartData = (
+  glucoseEntries: GlucoseEntry[],
+  weightEntries: WeightEntry[]
+): CombinedChartPoint[] => {
+  const dateMap = new Map<string, CombinedChartPoint>();
+
+  glucoseEntries.forEach(entry => {
+    const existing = dateMap.get(entry.date) || { date: entry.date };
+    existing.glucose = entry.value;
+    dateMap.set(entry.date, existing);
+  });
+
+  weightEntries.forEach(entry => {
+    const existing = dateMap.get(entry.date) || { date: entry.date };
+    existing.weight = entry.value;
+    dateMap.set(entry.date, existing);
+  });
+
+  return Array.from(dateMap.values())
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+    .slice(-14);
 };

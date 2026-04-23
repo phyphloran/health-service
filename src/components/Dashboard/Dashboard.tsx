@@ -1,10 +1,9 @@
 import { useHealthData } from '../../hooks';
-import { prepareGlucoseChartData, prepareWeightChartData, calculateStats } from '../../utils';
+import { prepareCombinedChartData, calculateStats } from '../../utils';
 import { GLUCOSE_NORMAL_RANGE } from '../../constants';
 import { StatCard } from '../StatCard';
 import { Chart } from '../Chart';
-import { DataForm } from '../DataForm';
-import { EntryList } from '../EntryList';
+import { DataTable } from '../DataTable';
 import './Dashboard.scss';
 
 export const Dashboard = () => {
@@ -12,14 +11,11 @@ export const Dashboard = () => {
     data,
     addGlucose,
     addWeight,
-    addGlycemic,
     deleteGlucose,
     deleteWeight,
-    deleteGlycemic,
   } = useHealthData();
 
-  const glucoseChartData = prepareGlucoseChartData(data.glucose);
-  const weightChartData = prepareWeightChartData(data.weight);
+  const combinedChartData = prepareCombinedChartData(data.glucose, data.weight);
 
   const glucoseValues = data.glucose.map(e => e.value);
   const weightValues = data.weight.map(e => e.value);
@@ -50,9 +46,9 @@ export const Dashboard = () => {
     <main className="dashboard">
       <div className="dashboard__container">
         <section className="dashboard__hero">
-          <h1 className="dashboard__title">Добро пожаловать в HealthTrack</h1>
+          <h1 className="dashboard__title">HealthTrack</h1>
           <p className="dashboard__subtitle">
-            Отслеживайте уровень глюкозы, вес и гликемический индекс продуктов для контроля вашего здоровья
+            Отслеживайте уровень глюкозы и вес для контроля вашего здоровья
           </p>
         </section>
 
@@ -98,14 +94,13 @@ export const Dashboard = () => {
             color="warning"
           />
           <StatCard
-            title="Всего записей"
-            value={data.glucose.length + data.weight.length + data.glycemic.length}
-            subtitle="за все время"
+            title="Средний вес"
+            value={weightStats.avg || '—'}
+            subtitle={weightStats.avg ? 'кг' : 'Нет данных'}
             icon={
               <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" strokeWidth="2"/>
-                <path d="M9 12h6M9 16h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
+                <path d="M16 7V5a4 4 0 00-8 0v2" stroke="currentColor" strokeWidth="2"/>
               </svg>
             }
             delay={400}
@@ -113,44 +108,24 @@ export const Dashboard = () => {
           />
         </section>
 
-        <section className="dashboard__content">
-          <div className="dashboard__main">
-            <Chart
-              data={glucoseChartData}
-              title="Динамика глюкозы"
-              color="#6366f1"
-              gradientId="glucose-gradient"
-              unit="ммоль/л"
-              delay={500}
-              normalRange={GLUCOSE_NORMAL_RANGE}
-            />
-            <Chart
-              data={weightChartData}
-              title="Динамика веса"
-              color="#22d3ee"
-              gradientId="weight-gradient"
-              unit="кг"
-              delay={600}
-            />
-          </div>
-          
-          <div className="dashboard__sidebar">
-            <DataForm
-              onAddGlucose={addGlucose}
-              onAddWeight={addWeight}
-              onAddGlycemic={addGlycemic}
-              delay={700}
-            />
-            <EntryList
-              glucoseEntries={data.glucose}
-              weightEntries={data.weight}
-              glycemicEntries={data.glycemic}
-              onDeleteGlucose={deleteGlucose}
-              onDeleteWeight={deleteWeight}
-              onDeleteGlycemic={deleteGlycemic}
-              delay={800}
-            />
-          </div>
+        <section className="dashboard__chart">
+          <Chart
+            data={combinedChartData}
+            title="Динамика показателей"
+            delay={500}
+          />
+        </section>
+
+        <section className="dashboard__table">
+          <DataTable
+            glucoseEntries={data.glucose}
+            weightEntries={data.weight}
+            onAddGlucose={addGlucose}
+            onAddWeight={addWeight}
+            onDeleteGlucose={deleteGlucose}
+            onDeleteWeight={deleteWeight}
+            delay={600}
+          />
         </section>
       </div>
     </main>
